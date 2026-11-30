@@ -41,16 +41,19 @@
     <div class="ep">
       <img class="ep-cover" src="img/ep-portada.jpg" alt="Portada del EP Manolarga" loading="lazy">
       <div>
-        <p class="kicker">EP debut</p>
-        <h3>Manolarga</h3>
-        <ol class="tracks">
-          <li><span>Insoportable</span><span>3:00</span></li>
-          <li><span>Dinosaurios</span><span>2:39</span></li>
-          <li><span>La Vita Bella</span><span>4:04</span></li>
-          <li><span>Linda Nena</span><span>4:26</span></li>
-          <li><span>Manolarga</span><span>3:19</span></li>
+        <p class="kicker">EP debut · 2026</p>
+        <h3>Manolarga I</h3>
+        <ol class="tracks" data-tracks>
+          <li><button type="button" data-yt="PDh9SKZK12k"><span>Insoportable</span><span>3:00</span></button></li>
+          <li><button type="button" data-yt="mzBq6PLmtYQ"><span>Dinosaurios</span><span>2:39</span></button></li>
+          <li><button type="button" data-yt="ztttG7Pn50E"><span>La Vita Bella</span><span>4:04</span></button></li>
+          <li><button type="button" data-yt="NGo18lE_7ns"><span>Linda Nena</span><span>4:26</span></button></li>
+          <li><button type="button" data-yt="SgN96tq_nR8"><span>Manolarga</span><span>3:19</span></button></li>
         </ol>
+        <div class="player" data-player hidden></div>
         <div class="links" data-links="escuchar"></div>
+        <p class="muted small">Pronto en Spotify y en todas las plataformas.</p>
+        <p class="credits">Letra: Eduardo Jorge Falcon · Música: Eduardo Jorge Falcon y Víctor Manuel Villa Martinez</p>
       </div>
     </div>
   </section>
@@ -67,7 +70,7 @@
     </figure>
     <div class="bio">
       <p>Manolarga es una banda de rock de Resistencia, Chaco. Cinco músicos, guitarras al frente y canciones propias que se tocan fuerte.</p>
-      <p>En 2026 grabaron su primer EP, <em>Manolarga</em>, con cinco temas compuestos por Eduardo Falcón y Manuel Villa.</p>
+      <p>En 2026 grabaron su primer EP, <em>Manolarga I</em>, con cinco temas compuestos por Eduardo Falcon y Manuel Villa.</p>
     </div>
     <p class="kicker">Último show · 26 de noviembre de 2026</p>
     <h3>Complejo Cultural Guido Miranda</h3>
@@ -95,7 +98,8 @@
 </main>
 
 <footer class="footer">
-  <p>© <span data-year></span> Manolarga</p>
+  <p>Manolarga · Rock desde Resistencia, Chaco</p>
+  <p class="small">© 2026 Eduardo Jorge Falcon y Víctor Manuel Villa Martinez. Todos los derechos reservados.</p>
 </footer>
 
 <script>
@@ -103,7 +107,7 @@
   // Dejá vacío ("") lo que no tengan: ese botón no se muestra.
   const LINKS = {
     spotify:   "",
-    youtube:   "",
+    youtube:   "https://www.youtube.com/@manolargarock",
     bandcamp:  "",
     instagram: "",            // ej: "https://instagram.com/manolarga"
     email:     "",            // ej: "booking@manolarga.com.ar"
@@ -125,7 +129,7 @@
   };
   const GROUPS = {
     "": ["spotify", "youtube", "instagram"],
-    escuchar: ["spotify", "youtube", "bandcamp"],
+    escuchar: ["youtube", "spotify", "bandcamp"],
     contacto: ["email", "whatsapp", "instagram"]
   };
   const href = (k, v) => k === "email" ? "mailto:" + v : k === "whatsapp" ? "https://wa.me/" + v : v;
@@ -133,8 +137,7 @@
   document.querySelectorAll("[data-links]").forEach(el => {
     const keys = GROUPS[el.dataset.links].filter(k => LINKS[k]);
     if (!keys.length) {
-      if (el.dataset.links === "escuchar") el.innerHTML = '<p class="muted">Muy pronto en todas las plataformas.</p>';
-      if (el.dataset.links === "contacto") el.innerHTML = '<p class="muted">Escribinos por Instagram.</p>';
+      if (el.dataset.links === "contacto") el.innerHTML = '<p class="muted">Muy pronto un contacto directo para shows.</p>';
       return;
     }
     el.innerHTML = keys.map((k, i) =>
@@ -163,7 +166,15 @@
       ? `<h3 class="past-title">Ya tocamos</h3><ul class="shows">${pasados.map(s => row(s, true)).join("")}</ul>`
       : "");
 
-  document.querySelector("[data-year]").textContent = new Date().getFullYear();
+  // Reproductor del EP: al tocar un tema se carga ese video de YouTube (lista "Manolarga I").
+  const PLAYLIST = "PLb23-BbnhAU0";
+  const player = document.querySelector("[data-player]");
+  document.querySelectorAll("[data-yt]").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-yt]").forEach(b => b.classList.toggle("playing", b === btn));
+    player.hidden = false;
+    player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?list=${PLAYLIST}&autoplay=1&rel=0"
+      title="Manolarga I en YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  }));
 </script>
 </body>
 </html>
