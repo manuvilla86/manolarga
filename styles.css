@@ -32,7 +32,7 @@ a { color: inherit; }
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
-.nav-logo img { height: 34px; width: auto; }
+.nav-logo img { height: 40px; width: 40px; }
 .nav nav { display: flex; gap: 22px; }
 .nav nav a {
   font: 500 14px/1 var(--head); letter-spacing: .12em; text-transform: uppercase;
