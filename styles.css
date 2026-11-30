@@ -113,6 +113,9 @@ h3 { margin: 0 0 16px; font: 600 28px/1.1 var(--head); letter-spacing: .04em; te
 .bio p { margin: 0 0 16px; }
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.gallery-live { grid-template-columns: repeat(4, 1fr); margin-bottom: 56px; }
+.gallery-live .wide { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+.more-title { margin-bottom: 16px; color: var(--muted); }
 
 /* Contact */
 .contact { text-align: center; }
@@ -135,5 +138,6 @@ h3 { margin: 0 0 16px; font: 600 28px/1.1 var(--head); letter-spacing: .04em; te
   .show .btn { grid-column: 2; justify-self: start; }
   .show-date span { font-size: 32px; }
   .gallery { grid-template-columns: 1fr 1fr; }
-  .gallery img:last-child { grid-column: span 2; aspect-ratio: auto; }
+  .gallery:not(.gallery-live) img:last-child { grid-column: span 2; aspect-ratio: auto; }
+  .gallery-live { grid-template-columns: 1fr 1fr; }
 }
