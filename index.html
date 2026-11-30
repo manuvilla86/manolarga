@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manolarga</title>
+  <meta name="description" content="Manolarga — rock desde Resistencia, Chaco. Escuchá el EP, mirá las fechas y contactanos para shows.">
+  <meta property="og:title" content="Manolarga">
+  <meta property="og:description" content="Rock desde Resistencia, Chaco.">
+  <meta property="og:image" content="img/ep-portada.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/icono.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="nav-logo" href="#inicio" aria-label="Manolarga, inicio"><img src="img/icono.png" alt=""></a>
+  <nav>
+    <a href="#musica">Música</a>
+    <a href="#fechas">Fechas</a>
+    <a href="#banda">Banda</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+  <section id="inicio" class="hero">
+    <img class="hero-logo" src="img/logo.jpg" alt="Manolarga">
+    <p class="hero-tag">Rock desde Resistencia, Chaco</p>
+    <div class="links" data-links></div>
+  </section>
+
+  <section id="musica" class="section">
+    <h2>Música</h2>
+    <div class="ep">
+      <img class="ep-cover" src="img/ep-portada.jpg" alt="Portada del EP Manolarga" loading="lazy">
+      <div>
+        <p class="kicker">EP debut</p>
+        <h3>Manolarga</h3>
+        <ol class="tracks">
+          <li><span>Insoportable</span><span>3:00</span></li>
+          <li><span>Dinosaurios</span><span>2:39</span></li>
+          <li><span>La Vita Bella</span><span>4:04</span></li>
+          <li><span>Linda Nena</span><span>4:26</span></li>
+          <li><span>Manolarga</span><span>3:19</span></li>
+        </ol>
+        <div class="links" data-links="escuchar"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fechas" class="section">
+    <h2>Fechas</h2>
+    <div data-shows></div>
+  </section>
+
+  <section id="banda" class="section">
+    <h2>La banda</h2>
+    <figure class="band-photo">
+      <img src="img/banda.jpg" alt="Los cinco integrantes de Manolarga en el escenario" loading="lazy">
+    </figure>
+    <div class="bio">
+      <p>Manolarga es una banda de rock de Resistencia, Chaco. Cinco músicos, guitarras al frente y canciones propias que se tocan fuerte.</p>
+      <p>En 2026 grabaron su primer EP, <em>Manolarga</em>, con cinco temas compuestos por Eduardo Falcón y Manuel Villa.</p>
+    </div>
+    <div class="gallery">
+      <img src="img/vivo-bateria.jpg" alt="Manolarga en vivo: batería" loading="lazy">
+      <img src="img/vivo-guitarra.jpg" alt="Manolarga en vivo: guitarra" loading="lazy">
+      <img src="img/flyer-domo.jpg" alt="Flyer del show en el Domo del Centenario" loading="lazy">
+    </div>
+  </section>
+
+  <section id="contacto" class="section contact">
+    <h2>Contacto</h2>
+    <p>Shows, prensa y booking.</p>
+    <div class="links" data-links="contacto"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© <span data-year></span> Manolarga</p>
+</footer>
+
+<script>
+  // ===== Editá esto =====
+  // Dejá vacío ("") lo que no tengan: ese botón no se muestra.
+  const LINKS = {
+    spotify:   "",
+    youtube:   "",
+    bandcamp:  "",
+    instagram: "",            // ej: "https://instagram.com/manolarga"
+    email:     "",            // ej: "booking@manolarga.com.ar"
+    whatsapp:  ""             // ej: "5493624000000" (sin + ni espacios)
+  };
+
+  // Fechas: "YYYY-MM-DD". Las que ya pasaron se muestran abajo como "Ya tocamos".
+  const SHOWS = [
+    { fecha: "2026-11-21", lugar: "Domo del Centenario", ciudad: "Resistencia, Chaco", entradas: "" },
+    { fecha: "2025-10-31", lugar: "Carpo", ciudad: "", entradas: "" },
+    { fecha: "2025-09-19", lugar: "Barbazul", ciudad: "", entradas: "" }
+  ];
+  // ======================
+
+  const LABELS = {
+    spotify: "Spotify", youtube: "YouTube", bandcamp: "Bandcamp",
+    instagram: "Instagram", email: "Email", whatsapp: "WhatsApp"
+  };
+  const GROUPS = {
+    "": ["spotify", "youtube", "instagram"],
+    escuchar: ["spotify", "youtube", "bandcamp"],
+    contacto: ["email", "whatsapp", "instagram"]
+  };
+  const href = (k, v) => k === "email" ? "mailto:" + v : k === "whatsapp" ? "https://wa.me/" + v : v;
+
+  document.querySelectorAll("[data-links]").forEach(el => {
+    const keys = GROUPS[el.dataset.links].filter(k => LINKS[k]);
+    if (!keys.length) {
+      if (el.dataset.links === "escuchar") el.innerHTML = '<p class="muted">Muy pronto en todas las plataformas.</p>';
+      if (el.dataset.links === "contacto") el.innerHTML = '<p class="muted">Escribinos por Instagram.</p>';
+      return;
+    }
+    el.innerHTML = keys.map((k, i) =>
+      `<a class="btn${i === 0 ? " btn-primary" : ""}" href="${href(k, LINKS[k])}" target="_blank" rel="noopener">${LABELS[k]}</a>`
+    ).join("");
+  });
+
+  const MESES = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const row = (s, pasado) => {
+    const d = parse(s.fecha);
+    return `<li class="show${pasado ? " past" : ""}">
+      <div class="show-date"><span>${d.getDate()}</span><small>${MESES[d.getMonth()]} ${d.getFullYear()}</small></div>
+      <div class="show-place"><strong>${s.lugar}</strong>${s.ciudad ? `<span>${s.ciudad}</span>` : ""}</div>
+      ${!pasado && s.entradas ? `<a class="btn btn-primary" href="${s.entradas}" target="_blank" rel="noopener">Entradas</a>` : ""}
+    </li>`;
+  };
+  const proximos = SHOWS.filter(s => parse(s.fecha) >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const pasados = SHOWS.filter(s => parse(s.fecha) < hoy).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  document.querySelector("[data-shows]").innerHTML =
+    (proximos.length
+      ? `<ul class="shows">${proximos.map(s => row(s, false)).join("")}</ul>`
+      : `<p class="muted">Pronto anunciamos nuevas fechas. Seguinos para enterarte.</p>`) +
+    (pasados.length
+      ? `<h3 class="past-title">Ya tocamos</h3><ul class="shows">${pasados.map(s => row(s, true)).join("")}</ul>`
+      : "");
+
+  document.querySelector("[data-year]").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
