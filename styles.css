@@ -313,3 +313,4 @@ h2, h3 { font-family: var(--head); text-transform: uppercase; margin: 0; line-he
 .lyrics { padding: 4px 4px 24px calc(2.6em + 4px); color: #cfc7bc; font-size: 16px; line-height: 1.6; }
 .lyrics p { margin: 0 0 16px; }
 @media (max-width: 720px) { .lyrics { padding-left: 4px; } }
+.hero-new { max-width: calc(100% - 32px); overflow: hidden; text-overflow: ellipsis; }

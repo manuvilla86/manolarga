@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 
@@ -23,8 +23,9 @@
   <a class="nav-logo" href="#inicio" aria-label="Manolarga, inicio"><img src="img/apple-touch-icon.png" alt=""></a>
   <nav>
     <a href="#musica">Música</a>
-    <a href="#fechas">Fechas</a>
     <a href="#banda">Banda</a>
+    <a href="#en-vivo">En vivo</a>
+    <a href="#fechas">Fechas</a>
     <a href="#contacto">Contacto</a>
   </nav>
 </header>
@@ -90,12 +91,6 @@
     </div>
   </section>
 
-  <!-- FECHAS -->
-  <section id="fechas" class="section">
-    <header class="section-head"><h2>Fechas</h2></header>
-    <div data-shows></div>
-  </section>
-
   <!-- BANDA -->
   <section id="banda" class="section">
     <header class="section-head"><h2>La banda</h2></header>
@@ -123,7 +118,23 @@
     </div>
   </section>
 
-  <!-- ÚLTIMO SHOW -->
+  <!-- EN VIVO -->
+  <section id="en-vivo" class="section section-alt">
+    <div class="wrap">
+      <header class="section-head"><h2>En vivo</h2></header>
+      <p class="kicker">Guido Miranda · 26.11.2026</p>
+      <div class="videos" data-vivo></div>
+      <p class="live-credits">Show por invitación del <a href="https://www.instagram.com/tallerintegralbyolgaf/" target="_blank" rel="noopener">Taller Integral by Olga F</a> · Filmación: <a href="https://www.instagram.com/muy_andres/" target="_blank" rel="noopener">Andres Ponce</a></p>
+    </div>
+  </section>
+
+  <!-- FECHAS -->
+  <section id="fechas" class="section">
+    <header class="section-head"><h2>Fechas</h2></header>
+    <div data-shows></div>
+  </section>
+
+  <!-- FOTOS DE LAS FECHAS -->
   <section id="ultimo-show" class="live">
     <div class="live-hero">
       <img src="img/guido-miranda-1.jpg" alt="Manolarga en el escenario del Guido Miranda" loading="lazy">
@@ -137,11 +148,6 @@
       <img src="img/guido-miranda-3.jpg" alt="Guitarrista con su guitarra roja" loading="lazy">
       <img src="img/guido-miranda-4.jpg" alt="Batería y bajo" loading="lazy">
       <img src="img/guido-miranda-5.jpg" alt="La cantante con el micrófono" loading="lazy">
-    </div>
-    <div class="live-more section">
-      <p class="kicker">En vivo · Guido Miranda</p>
-      <div class="videos" data-vivo></div>
-      <p class="live-credits">Show por invitación del <a href="https://www.instagram.com/tallerintegralbyolgaf/" target="_blank" rel="noopener">Taller Integral by Olga F</a> · Filmación: <a href="https://www.instagram.com/muy_andres/" target="_blank" rel="noopener">Andres Ponce</a></p>
     </div>
     <div id="barbazul" class="live-more section">
       <p class="kicker">Barbazul · 29.08.2026</p>
@@ -279,6 +285,15 @@
     </li>`;
   };
   const proximos = SHOWS.filter(s => parse(s.fecha) >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha));
+
+  // Portada: si hay una fecha próxima, el cartel de abajo la anuncia (si no, muestra el EP).
+  if (proximos.length) {
+    const p = proximos[0], d = parse(p.fecha);
+    const badge = document.querySelector(".hero-new");
+    badge.href = p.entradas || "#fechas";
+    if (p.entradas) { badge.target = "_blank"; badge.rel = "noopener"; }
+    badge.innerHTML = `<span>Próxima fecha</span> ${d.getDate()} ${MESES[d.getMonth()]} · <strong>${p.lugar}</strong>${p.entradas ? " — Entradas" : ""}`;
+  }
   const pasados = SHOWS.filter(s => parse(s.fecha) < hoy).sort((a, b) => b.fecha.localeCompare(a.fecha));
   const wa = LINKS.whatsapp ? href("whatsapp", LINKS.whatsapp) : "#contacto";
   document.querySelector("[data-shows]").innerHTML =
