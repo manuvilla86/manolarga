@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
@@ -108,6 +108,11 @@
       <img src="img/guido-miranda-4.jpg" alt="Batería y bajo" loading="lazy">
       <img src="img/guido-miranda-5.jpg" alt="La cantante con el micrófono" loading="lazy">
     </div>
+    <div class="live-more section">
+      <p class="kicker">En vivo · Guido Miranda</p>
+      <div class="videos" data-vivo></div>
+      <p class="live-credits">Show por invitación del <a href="https://www.instagram.com/tallerintegralbyolgaf/" target="_blank" rel="noopener">Taller Integral by Olga F</a> · Filmación: <a href="https://www.instagram.com/muy_andres/" target="_blank" rel="noopener">Andres Ponce</a></p>
+    </div>
     <div id="barbazul" class="live-more section">
       <p class="kicker">Barbazul · 29.08.2026</p>
       <div class="live-grid wide">
@@ -166,6 +171,10 @@
     { fecha: "2026-08-29", lugar: "Barbazul", ciudad: "", entradas: "", fotos: "#barbazul" },
     { fecha: "2025-10-31", lugar: "Carpo", ciudad: "", entradas: "" },
     { fecha: "2025-09-19", lugar: "Barbazul", ciudad: "", entradas: "" }
+  ];
+  // Videos en vivo (YouTube). Agregá uno por línea: id del video, tema y miniatura (opcional).
+  const VIVO = [
+    { id: "0o_uwoTZHFc", tema: "Dinosaurios", poster: "img/vivo-dinosaurios.jpg" }
   ];
   // ======================
 
@@ -244,6 +253,20 @@
     player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?list=${PLAYLIST}&autoplay=1&rel=0"
       title="Manolarga I en YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   }));
+
+  // Videos en vivo: se muestra la miniatura y el video se carga recién al tocarla.
+  const vivo = document.querySelector("[data-vivo]");
+  vivo.classList.toggle("single", VIVO.length === 1);
+  vivo.innerHTML = VIVO.map(v => `
+    <button type="button" class="video" data-id="${v.id}" aria-label="Ver ${v.tema} en vivo">
+      <img src="${v.poster || `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}" alt="" loading="lazy">
+      <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+    </button>`).join("");
+  vivo.addEventListener("click", e => {
+    const b = e.target.closest(".video"); if (!b) return;
+    b.outerHTML = `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0"
+      title="Manolarga en vivo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+  });
 </script>
 </body>
 </html>
