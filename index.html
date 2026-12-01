@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
@@ -178,11 +178,12 @@
 
   // Fechas: "YYYY-MM-DD". Las que ya pasaron se muestran abajo como "Ya tocamos".
   // fotos: "#ultimo-show" (o un link) agrega un botón "Fotos" a esa fecha.
+  // ig: usuario de Instagram del lugar, sin @ (ej: "barbazulbar"). Aparece al lado de la ciudad.
   const SHOWS = [
-    { fecha: "2026-11-26", lugar: "Complejo Cultural Guido Miranda", ciudad: "Resistencia, Chaco", entradas: "", fotos: "#ultimo-show" },
-    { fecha: "2026-08-29", lugar: "Barbazul", ciudad: "Resistencia, Chaco", entradas: "", fotos: "#barbazul" },
-    { fecha: "2025-10-31", lugar: "Carpo", ciudad: "Resistencia, Chaco", entradas: "" },
-    { fecha: "2025-09-19", lugar: "Barbazul", ciudad: "Resistencia, Chaco", entradas: "", fotos: "#barbazul-2025" }
+    { fecha: "2026-11-26", lugar: "Complejo Cultural Guido Miranda", ciudad: "Resistencia, Chaco", ig: "", entradas: "", fotos: "#ultimo-show" },
+    { fecha: "2026-08-29", lugar: "Barbazul", ciudad: "Resistencia, Chaco", ig: "", entradas: "", fotos: "#barbazul" },
+    { fecha: "2025-10-31", lugar: "Carpo", ciudad: "Resistencia, Chaco", ig: "", entradas: "" },
+    { fecha: "2025-09-19", lugar: "Barbazul", ciudad: "Resistencia, Chaco", ig: "", entradas: "", fotos: "#barbazul-2025" }
   ];
   // Videos en vivo (YouTube). Agregá uno por línea: id del video, tema y miniatura (opcional).
   const VIVO = [
@@ -233,7 +234,7 @@
       : s.fotos ? `<a class="btn" href="${s.fotos}">Fotos</a>` : "";
     return `<li class="show${pasado ? " past" : ""}">
       <div class="show-date"><span>${String(d.getDate()).padStart(2, "0")} ${MESES[d.getMonth()]}</span><small>${d.getFullYear()}</small></div>
-      <div class="show-place"><strong>${s.lugar}</strong>${s.ciudad ? `<span>${s.ciudad}</span>` : ""}</div>
+      <div class="show-place"><strong>${s.lugar}</strong>${s.ciudad || s.ig ? `<span>${s.ciudad}${s.ig ? `${s.ciudad ? " · " : ""}<a class="show-ig" href="https://www.instagram.com/${s.ig}/" target="_blank" rel="noopener">@${s.ig}</a>` : ""}</span>` : ""}</div>
       <div class="show-action">${accion}</div>
     </li>`;
   };
