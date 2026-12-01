@@ -244,3 +244,6 @@ h2, h3 { font-family: var(--head); text-transform: uppercase; margin: 0; line-he
 .small-links.icons { gap: 26px; }
 .small-links .icon-link { width: 22px; height: 22px; color: var(--muted); }
 .small-links .icon-link:hover { color: var(--accent); }
+.live-grid.two { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+.live-grid.two img { aspect-ratio: 4 / 3; }
+@media (max-width: 720px) { .live-grid.two { gap: 8px; } }
