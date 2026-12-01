@@ -226,3 +226,21 @@ h2, h3 { font-family: var(--head); text-transform: uppercase; margin: 0; line-he
   .live-more { padding-top: 56px; }
   .contact { padding: 96px var(--gutter); }
 }
+
+/* ---------- Íconos de redes ---------- */
+.links.icons { gap: 28px; align-items: center; }
+.icon-link {
+  display: inline-flex; width: 30px; height: 30px; color: var(--text);
+  transition: color .15s, transform .15s;
+}
+.icon-link svg { width: 100%; height: 100%; display: block; }
+.icon-link:hover, .icon-link:focus-visible { color: var(--accent); transform: translateY(-2px); }
+.hero .links.icons { gap: 36px; }
+.hero .icon-link { width: 34px; height: 34px; color: #fff; filter: drop-shadow(0 2px 8px rgba(0,0,0,.7)); }
+.hero .icon-link:hover { color: var(--accent); }
+.ep .links.icons { margin-top: 28px; }
+.contact .icon-link { width: 40px; height: 40px; }
+.contact .links.icons { gap: 40px; }
+.small-links.icons { gap: 26px; }
+.small-links .icon-link { width: 22px; height: 22px; color: var(--muted); }
+.small-links .icon-link:hover { color: var(--accent); }
