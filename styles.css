@@ -281,3 +281,20 @@ h2, h3 { font-family: var(--head); text-transform: uppercase; margin: 0; line-he
   .live-grid.five { grid-template-columns: repeat(2, 1fr); }
   .live-grid.five img:last-child { grid-column: span 2; aspect-ratio: 4 / 3; }
 }
+
+/* ---------- Integrantes ---------- */
+.members-title { margin: 72px 0 16px; }
+.members { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.member { margin: 0; }
+.member img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; filter: grayscale(.15); transition: filter .2s; }
+.member:hover img { filter: none; }
+.member figcaption { padding: 14px 2px 0; }
+.member strong { display: block; font: 700 clamp(22px, 2.2vw, 30px)/1 var(--head); text-transform: uppercase; letter-spacing: .02em; }
+.member span { display: block; margin-top: 6px; color: var(--accent); font: 500 13px/1.2 var(--head); letter-spacing: .16em; text-transform: uppercase; }
+@media (max-width: 960px) { .members { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 720px) {
+  .members-title { margin-top: 48px; }
+  .members { grid-template-columns: repeat(2, 1fr); gap: 16px 8px; }
+  .member:last-child { grid-column: span 2; }
+  .member:last-child img { aspect-ratio: 4 / 3; }
+}
