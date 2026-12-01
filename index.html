@@ -31,6 +31,10 @@
 
 <main>
   <section id="inicio" class="hero">
+    <picture class="hero-bg" aria-hidden="true">
+      <source media="(max-width: 720px)" srcset="img/portada-mobile.jpg">
+      <img src="img/portada.jpg" alt="" fetchpriority="high">
+    </picture>
     <img class="hero-logo" src="img/logo.jpg" alt="Manolarga">
     <p class="hero-tag">Rock desde Resistencia, Chaco</p>
     <div class="links" data-links></div>
@@ -165,6 +169,11 @@
     (pasados.length
       ? `<h3 class="past-title">Ya tocamos</h3><ul class="shows">${pasados.map(s => row(s, true)).join("")}</ul>`
       : "");
+
+  // Menú: transparente sobre la portada, sólido al bajar.
+  const nav = document.querySelector(".nav");
+  const onScroll = () => nav.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   // Reproductor del EP: al tocar un tema se carga ese video de YouTube (lista "Manolarga I").
   const PLAYLIST = "PLb23-BbnhAU0";
