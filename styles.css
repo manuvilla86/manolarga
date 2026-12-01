@@ -275,3 +275,9 @@ h2, h3 { font-family: var(--head); text-transform: uppercase; margin: 0; line-he
 @media (max-width: 720px) { .videos { grid-template-columns: 1fr; gap: 8px; } .video-play { width: 60px; height: 60px; } }
 .show-ig { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
 .show-ig:hover { color: var(--accent); border-color: var(--accent); }
+.live-grid.five { grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 16px; }
+.live-grid.five img { aspect-ratio: 9 / 16; }
+@media (max-width: 720px) {
+  .live-grid.five { grid-template-columns: repeat(2, 1fr); }
+  .live-grid.five img:last-child { grid-column: span 2; aspect-ratio: 4 / 3; }
+}
