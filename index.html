@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Manolarga</title>
-  <meta name="description" content="Manolarga — rock desde Resistencia, Chaco. Escuchá el EP, mirá las fechas y contactanos para shows.">
+  <meta name="description" content="Manolarga — rock desde Resistencia, Chaco. Escuchá el EP Manolarga I, mirá las fechas y contactanos para shows.">
   <meta property="og:title" content="Manolarga">
   <meta property="og:description" content="Rock desde Resistencia, Chaco.">
   <meta property="og:image" content="img/ep-portada.jpg">
@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -22,8 +22,8 @@
 <header class="nav">
   <a class="nav-logo" href="#inicio" aria-label="Manolarga, inicio"><img src="img/apple-touch-icon.png" alt=""></a>
   <nav>
-    <a href="#musica">Música</a>
     <a href="#fechas">Fechas</a>
+    <a href="#musica">Música</a>
     <a href="#banda">Banda</a>
     <a href="#contacto">Contacto</a>
   </nav>
@@ -38,79 +38,107 @@
     <img class="hero-logo" src="img/logo.jpg" alt="Manolarga">
     <p class="hero-tag">Rock desde Resistencia, Chaco</p>
     <div class="links" data-links></div>
+    <a class="hero-new" href="#musica"><span>Nuevo</span> EP <strong>Manolarga I</strong> — ya en Spotify</a>
   </section>
 
-  <section id="musica" class="section">
-    <h2>Música</h2>
-    <div class="ep">
-      <img class="ep-cover" src="img/ep-portada.jpg" alt="Portada del EP Manolarga" loading="lazy">
-      <div>
-        <p class="kicker">EP debut · 2026</p>
-        <h3>Manolarga I</h3>
-        <ol class="tracks" data-tracks>
-          <li><button type="button" data-yt="PDh9SKZK12k"><span>Insoportable</span><span>3:00</span></button></li>
-          <li><button type="button" data-yt="mzBq6PLmtYQ"><span>Dinosaurios</span><span>2:39</span></button></li>
-          <li><button type="button" data-yt="ztttG7Pn50E"><span>La Vita Bella</span><span>4:04</span></button></li>
-          <li><button type="button" data-yt="NGo18lE_7ns"><span>Linda Nena</span><span>4:26</span></button></li>
-          <li><button type="button" data-yt="SgN96tq_nR8"><span>Manolarga</span><span>3:19</span></button></li>
-        </ol>
-        <div class="player" data-player hidden></div>
-        <div class="links" data-links="escuchar"></div>
-        <p class="muted small">Pronto en Spotify y en todas las plataformas.</p>
-        <p class="credits">Letra: Eduardo Jorge Falcon · Música: Eduardo Jorge Falcon y Víctor Manuel Villa Martinez</p>
+  <!-- FECHAS -->
+  <section id="fechas" class="section">
+    <header class="section-head"><h2>Fechas</h2></header>
+    <div data-shows></div>
+  </section>
+
+  <!-- MÚSICA -->
+  <section id="musica" class="section section-alt">
+    <div class="wrap">
+      <header class="section-head"><h2>Música</h2></header>
+      <div class="ep">
+        <img class="ep-cover" src="img/ep-portada.jpg" alt="Portada del EP Manolarga I" loading="lazy">
+        <div>
+          <p class="kicker">EP debut · 30.11.2026 · 5 temas · 17:27</p>
+          <h3 class="ep-title">Manolarga I</h3>
+          <ol class="tracks">
+            <li><button type="button" data-yt="PDh9SKZK12k"><span>Insoportable</span><span>3:00</span></button></li>
+            <li><button type="button" data-yt="mzBq6PLmtYQ"><span>Dinosaurios</span><span>2:39</span></button></li>
+            <li><button type="button" data-yt="ztttG7Pn50E"><span>La Vita Bella</span><span>4:04</span></button></li>
+            <li><button type="button" data-yt="NGo18lE_7ns"><span>Linda Nena</span><span>4:26</span></button></li>
+            <li><button type="button" data-yt="SgN96tq_nR8"><span>Manolarga</span><span>3:19</span></button></li>
+          </ol>
+          <div class="player" data-player hidden></div>
+          <div class="links" data-links="escuchar"></div>
+          <p class="note">Ya en Spotify y YouTube. Llegando a Apple Music, Deezer, Tidal, Amazon y más.</p>
+          <dl class="credits">
+            <div><dt>Letra</dt><dd>Eduardo Jorge Falcon</dd></div>
+            <div><dt>Música</dt><dd>Eduardo Jorge Falcon y Víctor Manuel Villa Martinez</dd></div>
+            <div><dt>Voz y guitarra</dt><dd>Eduardo Jorge Falcon</dd></div>
+            <div><dt>Guitarra</dt><dd>Víctor Manuel Villa Martinez</dd></div>
+            <div><dt>Bajo</dt><dd>Hugo Federico Barraza Pellizzari</dd></div>
+            <div><dt>Batería</dt><dd>Ivan Andres Jovanovich · Lautaro Falcon en “Insoportable”</dd></div>
+            <div><dt>Producción</dt><dd>Víctor Manuel Villa Martinez y Eduardo Jorge Falcon</dd></div>
+            <div><dt>Grabación y mezcla</dt><dd>Carlos Vallejos</dd></div>
+          </dl>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="fechas" class="section">
-    <h2>Fechas</h2>
-    <div data-shows></div>
+  <!-- BANDA -->
+  <section id="banda" class="section">
+    <header class="section-head"><h2>La banda</h2></header>
+    <div class="band">
+      <img class="band-photo" src="img/banda.jpg" alt="Los cinco integrantes de Manolarga en el escenario" loading="lazy">
+      <div class="bio">
+        <p class="bio-lead">Rock de Resistencia, Chaco. Cinco músicos, guitarras al frente y canciones propias que se tocan fuerte.</p>
+        <p>En 2026 grabaron su primer EP, <em>Manolarga I</em>, con cinco temas compuestos por Eduardo Falcon y Manuel Villa.</p>
+      </div>
+    </div>
   </section>
 
-  <section id="banda" class="section">
-    <h2>La banda</h2>
-    <figure class="band-photo">
-      <img src="img/banda.jpg" alt="Los cinco integrantes de Manolarga en el escenario" loading="lazy">
-    </figure>
-    <div class="bio">
-      <p>Manolarga es una banda de rock de Resistencia, Chaco. Cinco músicos, guitarras al frente y canciones propias que se tocan fuerte.</p>
-      <p>En 2026 grabaron su primer EP, <em>Manolarga I</em>, con cinco temas compuestos por Eduardo Falcon y Manuel Villa.</p>
+  <!-- ÚLTIMO SHOW -->
+  <section id="ultimo-show" class="live">
+    <div class="live-hero">
+      <img src="img/guido-miranda-1.jpg" alt="Manolarga en el escenario del Guido Miranda" loading="lazy">
+      <div class="live-caption">
+        <p class="kicker">Último show · 26.11.2026</p>
+        <h3>Complejo Cultural Guido Miranda</h3>
+      </div>
     </div>
-    <p class="kicker">Último show · 26 de noviembre de 2026</p>
-    <h3>Complejo Cultural Guido Miranda</h3>
-    <div class="gallery gallery-live">
-      <img class="wide" src="img/guido-miranda-1.jpg" alt="Manolarga en el escenario del Guido Miranda" loading="lazy">
+    <div class="live-grid">
       <img src="img/guido-miranda-2.jpg" alt="Guitarra y voz frente a frente" loading="lazy">
       <img src="img/guido-miranda-3.jpg" alt="Guitarrista con su guitarra roja" loading="lazy">
       <img src="img/guido-miranda-4.jpg" alt="Batería y bajo" loading="lazy">
       <img src="img/guido-miranda-5.jpg" alt="La cantante con el micrófono" loading="lazy">
     </div>
-
-    <p class="kicker more-title">Otros shows</p>
-    <div class="gallery">
-      <img src="img/vivo-bateria.jpg" alt="Manolarga en vivo: batería" loading="lazy">
-      <img src="img/vivo-guitarra.jpg" alt="Manolarga en vivo: guitarra" loading="lazy">
-      <img src="img/flyer-domo.jpg" alt="Flyer del show en el Domo del Centenario" loading="lazy">
+    <div class="live-more section">
+      <p class="kicker">Otros shows</p>
+      <div class="live-grid three">
+        <img src="img/vivo-bateria.jpg" alt="Manolarga en vivo: batería" loading="lazy">
+        <img src="img/vivo-guitarra.jpg" alt="Manolarga en vivo: guitarra" loading="lazy">
+        <img src="img/flyer-domo.jpg" alt="Flyer del show en el Domo del Centenario" loading="lazy">
+      </div>
     </div>
   </section>
 
-  <section id="contacto" class="section contact">
-    <h2>Contacto</h2>
-    <p>Shows, prensa y booking: escribinos por WhatsApp o Instagram.</p>
+  <!-- CONTACTO -->
+  <section id="contacto" class="contact">
+    <p class="kicker">Shows · Prensa · Booking</p>
+    <h2>¿Querés a Manolarga en tu escenario?</h2>
+    <p class="contact-sub">Escribinos por WhatsApp o Instagram.</p>
     <div class="links" data-links="contacto"></div>
   </section>
 </main>
 
 <footer class="footer">
+  <img src="img/apple-touch-icon.png" alt="" width="56" height="56">
+  <div class="links small-links" data-links="footer"></div>
   <p>Manolarga · Rock desde Resistencia, Chaco</p>
-  <p class="small">© 2026 Eduardo Jorge Falcon y Víctor Manuel Villa Martinez. Todos los derechos reservados.</p>
+  <p class="fine">© 2026 Eduardo Jorge Falcon y Víctor Manuel Villa Martinez. Todos los derechos reservados.</p>
 </footer>
 
 <script>
   // ===== Editá esto =====
   // Dejá vacío ("") lo que no tengan: ese botón no se muestra.
   const LINKS = {
-    spotify:   "",
+    spotify:   "https://open.spotify.com/artist/6cD4IO6H9rYvFMWGb2GbN0",
     youtube:   "https://www.youtube.com/@manolargarock",
     bandcamp:  "",
     instagram: "https://www.instagram.com/manolargarock",
@@ -119,8 +147,9 @@
   };
 
   // Fechas: "YYYY-MM-DD". Las que ya pasaron se muestran abajo como "Ya tocamos".
+  // fotos: "#ultimo-show" (o un link) agrega un botón "Fotos" a esa fecha.
   const SHOWS = [
-    { fecha: "2026-11-26", lugar: "Complejo Cultural Guido Miranda", ciudad: "Resistencia, Chaco", entradas: "" },
+    { fecha: "2026-11-26", lugar: "Complejo Cultural Guido Miranda", ciudad: "Resistencia, Chaco", entradas: "", fotos: "#ultimo-show" },
     { fecha: "2026-11-21", lugar: "Domo del Centenario", ciudad: "Resistencia, Chaco", entradas: "" },
     { fecha: "2025-10-31", lugar: "Carpo", ciudad: "", entradas: "" },
     { fecha: "2025-09-19", lugar: "Barbazul", ciudad: "", entradas: "" }
@@ -133,19 +162,17 @@
   };
   const GROUPS = {
     "": ["spotify", "youtube", "instagram"],
-    escuchar: ["youtube", "spotify", "bandcamp"],
-    contacto: ["email", "whatsapp", "instagram"]
+    escuchar: ["spotify", "youtube", "bandcamp"],
+    contacto: ["whatsapp", "email", "instagram"],
+    footer: ["youtube", "instagram", "spotify", "whatsapp"]
   };
   const href = (k, v) => k === "email" ? "mailto:" + v : k === "whatsapp" ? "https://wa.me/" + v : v;
 
   document.querySelectorAll("[data-links]").forEach(el => {
-    const keys = GROUPS[el.dataset.links].filter(k => LINKS[k]);
-    if (!keys.length) {
-      if (el.dataset.links === "contacto") el.innerHTML = '<p class="muted">Muy pronto un contacto directo para shows.</p>';
-      return;
-    }
+    const group = el.dataset.links;
+    const keys = GROUPS[group].filter(k => LINKS[k]);
     el.innerHTML = keys.map((k, i) =>
-      `<a class="btn${i === 0 ? " btn-primary" : ""}" href="${href(k, LINKS[k])}" target="_blank" rel="noopener">${LABELS[k]}</a>`
+      `<a class="${group === "footer" ? "" : "btn" + (i === 0 ? " btn-primary" : "")}" href="${href(k, LINKS[k])}" target="_blank" rel="noopener">${LABELS[k]}</a>`
     ).join("");
   });
 
@@ -154,20 +181,27 @@
   const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
   const row = (s, pasado) => {
     const d = parse(s.fecha);
+    const accion = !pasado && s.entradas
+      ? `<a class="btn btn-primary" href="${s.entradas}" target="_blank" rel="noopener">Entradas</a>`
+      : s.fotos ? `<a class="btn" href="${s.fotos}">Fotos</a>` : "";
     return `<li class="show${pasado ? " past" : ""}">
-      <div class="show-date"><span>${d.getDate()}</span><small>${MESES[d.getMonth()]} ${d.getFullYear()}</small></div>
+      <div class="show-date"><span>${String(d.getDate()).padStart(2, "0")} ${MESES[d.getMonth()]}</span><small>${d.getFullYear()}</small></div>
       <div class="show-place"><strong>${s.lugar}</strong>${s.ciudad ? `<span>${s.ciudad}</span>` : ""}</div>
-      ${!pasado && s.entradas ? `<a class="btn btn-primary" href="${s.entradas}" target="_blank" rel="noopener">Entradas</a>` : ""}
+      <div class="show-action">${accion}</div>
     </li>`;
   };
   const proximos = SHOWS.filter(s => parse(s.fecha) >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha));
   const pasados = SHOWS.filter(s => parse(s.fecha) < hoy).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const wa = LINKS.whatsapp ? href("whatsapp", LINKS.whatsapp) : "#contacto";
   document.querySelector("[data-shows]").innerHTML =
     (proximos.length
       ? `<ul class="shows">${proximos.map(s => row(s, false)).join("")}</ul>`
-      : `<p class="muted">Pronto anunciamos nuevas fechas. Seguinos para enterarte.</p>`) +
+      : `<div class="no-dates">
+           <div><strong>Nuevas fechas muy pronto</strong><span>Seguinos en Instagram para enterarte primero.</span></div>
+           <a class="btn btn-primary" href="${wa}" target="_blank" rel="noopener">Contratá a la banda</a>
+         </div>`) +
     (pasados.length
-      ? `<h3 class="past-title">Ya tocamos</h3><ul class="shows">${pasados.map(s => row(s, true)).join("")}</ul>`
+      ? `<p class="kicker past-title">Ya tocamos</p><ul class="shows">${pasados.map(s => row(s, true)).join("")}</ul>`
       : "");
 
   // Menú: transparente sobre la portada, sólido al bajar.
