@@ -316,3 +316,6 @@ h2, h3 { font-family: var(--head); text-transform: uppercase; margin: 0; line-he
 .lyrics p { margin: 0 0 16px; }
 @media (max-width: 720px) { .lyrics { padding-left: 4px; } }
 .hero-new { max-width: calc(100% - 32px); overflow: hidden; text-overflow: ellipsis; }
+.ep-kicker span { white-space: nowrap; }
+.ep-kicker i { font-style: normal; }
+@media (max-width: 520px) { .ep-kicker { line-height: 1.7; } .ep-kicker span { display: block; } .ep-kicker i { display: none; } }
