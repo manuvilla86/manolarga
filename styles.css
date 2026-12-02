@@ -158,6 +158,8 @@ h2, h3 { font-family: var(--head); text-transform: uppercase; margin: 0; line-he
 .credits div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; }
 .credits dt { font: 500 12px/1.7 var(--head); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .credits dd { margin: 0; color: #cfc7bc; }
+.credits dd a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.credits dd a:hover { color: var(--accent); }
 @media (max-width: 520px) { .credits div { grid-template-columns: 1fr; gap: 0; } }
 
 /* ---------- Banda ---------- */
