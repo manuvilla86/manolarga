@@ -319,3 +319,4 @@ h2, h3 { font-family: var(--head); text-transform: uppercase; margin: 0; line-he
 .ep-kicker i { font-style: normal; }
 @media (max-width: 520px) { .ep-kicker { white-space: nowrap; font-size: clamp(10.5px, 3.3vw, 13px); letter-spacing: .16em; } }
 #ultimo-show > .live-grid.wide { gap: 4px; margin-top: 4px; }
+.hero-title { display: contents; }
