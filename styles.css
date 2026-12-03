@@ -320,3 +320,5 @@ h2, h3 { font-family: var(--head); text-transform: uppercase; margin: 0; line-he
 @media (max-width: 520px) { .ep-kicker { white-space: nowrap; font-size: clamp(10.5px, 3.3vw, 13px); letter-spacing: .16em; } }
 #ultimo-show > .live-grid.wide { gap: 4px; margin-top: 4px; }
 .hero-title { display: contents; }
+#ultimo-show > .live-grid.full img { aspect-ratio: 3 / 2; }
+.show-credits { margin: 0; padding: 14px 24px 18px; text-align: center; }
