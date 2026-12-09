@@ -330,3 +330,46 @@ h2, h3 { font-family: var(--head); text-transform: uppercase; margin: 0; line-he
   .show:not(.past) .show-date { flex-wrap: wrap; row-gap: 6px; }
   .show:not(.past) .show-date small { flex-basis: 100%; }
 }
+
+/* ---------- Próximo show en la portada ---------- */
+.hero-show {
+  display: flex; align-items: stretch; margin-top: 40px; width: min(620px, 100%);
+  text-align: left; background: rgba(10,9,8,.72); backdrop-filter: blur(6px);
+  border: 1px solid rgba(201,164,106,.55); box-shadow: 0 18px 50px rgba(0,0,0,.55);
+}
+.hero-show-date {
+  flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 112px; padding: 14px 0; background: var(--accent); color: var(--accent-ink); text-decoration: none;
+  font-family: var(--head); text-transform: uppercase;
+}
+.hero-show-date b { font: 700 52px/1 var(--head); margin: 4px 0; }
+.hero-show-date small { font: 500 14px/1 var(--head); letter-spacing: .24em; padding-left: .24em; }
+.hero-show-info { flex: 1; min-width: 0; padding: 16px 22px; border-left: 2px dashed rgba(201,164,106,.45); }
+.hero-show-info p { margin: 0; }
+.hero-show-kicker { font: 500 12px/1 var(--head); letter-spacing: .28em; text-transform: uppercase; color: var(--accent); }
+.hero-show-when { margin-top: 8px !important; font: 700 26px/1.1 var(--head); text-transform: uppercase; color: #fff; }
+.hero-show-when span { font-weight: 400; font-size: .62em; letter-spacing: .08em; color: rgba(255,255,255,.75); white-space: nowrap; }
+.hero-show-where { margin-top: 6px !important; font-size: 15px; color: rgba(255,255,255,.8); }
+.hero-show-where strong { color: #fff; font-weight: 600; }
+.hero-show-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 12px; }
+.hero-show-note { padding: 4px 9px; font: 500 12px/1.2 var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent); }
+.hero-show-actions a { font: 500 13px/1 var(--head); letter-spacing: .16em; text-transform: uppercase; color: #fff; text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 3px; }
+.hero-show-actions a:hover { color: var(--accent); }
+@media (max-width: 720px) {
+  .hero-show { margin-top: 28px; }
+  .hero-show-date { width: 76px; }
+  .hero-show-date b { font-size: 38px; }
+  .hero-show-date small { font-size: 12px; }
+  .hero-show-info { padding: 12px 14px; }
+  .hero-show-when { font-size: 20px; }
+  .hero-show-where { font-size: 13.5px; }
+  .hero-show-actions { gap: 8px 14px; margin-top: 10px; }
+  .hero-show-actions a { font-size: 12px; letter-spacing: .12em; }
+}
+/* Con fecha próxima, el logo se achica (su imagen trae aire arriba y abajo) para que la entrada entre en la primera pantalla. */
+.hero.has-show { padding-top: 84px; padding-bottom: 76px; }
+.hero.has-show .hero-logo {
+  --w: min(860px, 100%, calc((100svh - 300px) * 2.9));
+  width: var(--w); margin: calc(var(--w) * -0.11) 0 calc(var(--w) * -0.08);
+}
+.hero.has-show .hero-tag { margin-bottom: 26px; }

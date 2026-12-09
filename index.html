@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=25">
   <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -417,10 +417,10 @@
   // Fechas: "YYYY-MM-DD". Las que ya pasaron se muestran abajo como "Ya tocamos".
   // fotos: "#ultimo-show" (o un link) agrega un botón "Fotos" a esa fecha.
   // ig: usuario de Instagram del lugar, sin @ (ej: "barbazulbar"). Aparece al lado de la ciudad.
-  // hora, nota y flyer (imagen) son opcionales y se muestran solo en las fechas próximas.
+  // hora, aclaracion, nota y flyer (imagen) son opcionales y se muestran solo en las fechas próximas.
   // Una fecha sigue como "próxima" hasta el día siguiente (para los shows de medianoche).
   const SHOWS = [
-    { fecha: "2026-12-18", lugar: "Barbazul Bar", ciudad: "Moreno 830, Resistencia, Chaco", ig: "barbazulbar", hora: "Viernes · 00 hs · noche del viernes", nota: "Entrada libre y gratuita", flyer: "img/flyer-barbazul-2026-12-18.webp", entradas: "", fotos: "" },
+    { fecha: "2026-12-18", lugar: "Barbazul Bar", ciudad: "Moreno 830, Resistencia, Chaco", ig: "barbazulbar", hora: "00 hs", aclaracion: "noche del viernes", nota: "Entrada libre y gratuita", flyer: "img/flyer-barbazul-2026-12-18.webp", entradas: "", fotos: "" },
     { fecha: "2026-11-26", lugar: "Complejo Cultural Guido Miranda", ciudad: "Resistencia, Chaco", ig: "guidomiranda_oficial", entradas: "", fotos: "#ultimo-show" },
     { fecha: "2026-08-29", lugar: "Barbazul", ciudad: "Resistencia, Chaco", ig: "barbazulbar", entradas: "", fotos: "#barbazul" },
     { fecha: "2025-10-31", lugar: "Carpo", ciudad: "Resistencia, Chaco", ig: "elcarpobar", entradas: "", fotos: "#carpo" },
@@ -467,6 +467,8 @@
   });
 
   const MESES = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
+  const DIAS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+  const horario = (s, d) => [DIAS[d.getDay()], s.hora, s.aclaracion].filter(Boolean).join(" · ");
   const hoy = new Date(); hoy.setHours(0, 0, 0, 0); hoy.setDate(hoy.getDate() - 1);
   const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
   const row = (s, pasado) => {
@@ -476,20 +478,37 @@
       : !pasado && s.flyer ? `<a class="btn" href="${s.flyer}" target="_blank" rel="noopener">Flyer</a>`
       : s.fotos ? `<a class="btn" href="${s.fotos}">Fotos</a>` : "";
     return `<li class="show${pasado ? " past" : ""}">
-      <div class="show-date"><span>${String(d.getDate()).padStart(2, "0")} ${MESES[d.getMonth()]}</span><small>${!pasado && s.hora ? s.hora : d.getFullYear()}</small></div>
+      <div class="show-date"><span>${String(d.getDate()).padStart(2, "0")} ${MESES[d.getMonth()]}</span><small>${!pasado && s.hora ? horario(s, d) : d.getFullYear()}</small></div>
       <div class="show-place"><strong>${s.lugar}</strong>${s.ciudad || s.ig ? `<span>${s.ciudad}${s.ig ? `${s.ciudad ? " · " : ""}<a class="show-ig" href="https://www.instagram.com/${s.ig}/" target="_blank" rel="noopener">@${s.ig}</a>` : ""}</span>` : ""}${!pasado && s.nota ? `<em class="show-note">${s.nota}</em>` : ""}</div>
       <div class="show-action">${accion}</div>
     </li>`;
   };
   const proximos = SHOWS.filter(s => parse(s.fecha) >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha));
 
-  // Portada: si hay una fecha próxima, el cartel de abajo la anuncia (si no, muestra el EP).
+  // Portada: si hay una fecha próxima, aparece una entrada grande debajo de los íconos.
   if (proximos.length) {
     const p = proximos[0], d = parse(p.fecha);
-    const badge = document.querySelector(".hero-new");
-    badge.href = p.entradas || "#fechas";
-    if (p.entradas) { badge.target = "_blank"; badge.rel = "noopener"; }
-    badge.innerHTML = `<span>Próxima fecha</span> ${d.getDate()} ${MESES[d.getMonth()]} · <strong>${p.lugar}</strong>${p.entradas ? " — Entradas" : ""}`;
+    const dd = String(d.getDate()).padStart(2, "0"), mm = String(d.getMonth() + 1).padStart(2, "0");
+    const mapa = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${p.lugar}, ${p.ciudad}`);
+    const card = document.createElement("div");
+    card.className = "hero-show";
+    card.innerHTML = `
+      <a class="hero-show-date" href="#fechas" aria-label="Ver fechas">
+        <small>${DIAS[d.getDay()].slice(0, 3)}</small><b>${dd}</b><small>${MESES[d.getMonth()]}</small>
+      </a>
+      <div class="hero-show-info">
+        <p class="hero-show-kicker">Próximo show</p>
+        <p class="hero-show-when">${DIAS[d.getDay()]} ${dd}/${mm}${p.hora ? ` · ${p.hora}` : ""}${p.aclaracion ? ` <span>(${p.aclaracion})</span>` : ""}</p>
+        <p class="hero-show-where"><strong>${p.lugar}</strong> · ${p.ciudad}</p>
+        <div class="hero-show-actions">
+          ${p.nota ? `<span class="hero-show-note">${p.nota}</span>` : ""}
+          ${p.entradas ? `<a href="${p.entradas}" target="_blank" rel="noopener">Entradas</a>` : ""}
+          ${p.flyer ? `<a href="${p.flyer}" target="_blank" rel="noopener">Ver flyer</a>` : ""}
+          <a href="${mapa}" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>`;
+    document.querySelector(".hero [data-links]").after(card);
+    document.querySelector(".hero").classList.add("has-show");
   }
   const pasados = SHOWS.filter(s => parse(s.fecha) < hoy).sort((a, b) => b.fecha.localeCompare(a.fecha));
   const wa = LINKS.whatsapp ? href("whatsapp", LINKS.whatsapp) : "#contacto";
